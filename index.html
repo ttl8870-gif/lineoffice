@@ -149,7 +149,8 @@
     background:var(--teal-wash);border:1px solid var(--line);border-radius:12px;
     font-size:13.5px;color:var(--ink-soft);
   }
-  .cond b{color:var(--ink);font-weight:600;font-family:Jua,"Pretendard Variable",Pretendard,sans-serif;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:right}
+  .cond b{color:var(--ink);font-weight:600;font-family:Jua,"Pretendard Variable",Pretendard,sans-serif;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:right;min-width:0}
+  .cond b.long{font-family:"Pretendard Variable",Pretendard,sans-serif;font-size:14px;font-weight:700;letter-spacing:0;line-height:1.45;word-break:keep-all}
 
   h2{
     font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--teal-deep);
@@ -335,7 +336,8 @@
       conds: [
         {label: "보증금", value: "200,000원"},
         {label: "약정", value: "3년"},
-        {label: "2년 약정", value: "월 10,000원 추가"}
+        {label: "2년 약정", value: "월 10,000원 추가"},
+        {label: "초과 요금", value: "흑백 10원 · 컬러 100원"}
       ],
       plans: [
         {id:"d8",  price:80000,  mono:1000, color:100},
@@ -469,6 +471,7 @@
       s.textContent = c.label;
       var b = document.createElement("b");
       b.textContent = c.value;
+      if (c.value.indexOf(" ") !== -1) b.className = "long";
       row.appendChild(s);
       row.appendChild(b);
       conds.appendChild(row);
