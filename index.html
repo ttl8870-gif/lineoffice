@@ -346,6 +346,7 @@
     },
     gx7192: {
       name: "캐논 GX7192",
+      combined: true,
       img: "gx7192.jpg",
       alt: "캐논 MAXIFY GX7192 A4 잉크젯 복합기",
       w: 900, h: 900,
@@ -353,13 +354,12 @@
       conds: [
         {label: "보증금", value: "100,000원"},
         {label: "약정", value: "3년"},
-        {label: "기본 포함", value: "흑백·컬러 각 1,000매"},
         {label: "초과 요금", value: "1매당 20원"}
       ],
       plans: [
-        {id:"g3", price:30000, mono:1000, color:1000},
-        {id:"g4", price:40000, mono:2000, color:2000},
-        {id:"g5", price:50000, mono:3000, color:3000}
+        {id:"g3", price:30000, total:1000},
+        {id:"g4", price:40000, total:2000},
+        {id:"g5", price:50000, total:3000}
       ]
     }
   };
@@ -402,7 +402,11 @@
       return;
     }
     lbl.textContent = MODELS[modelId].name + " · 선택한 요금제";
-    val.textContent = num(p.price) + "원 / 월 · 흑백 " + num(p.mono) + " · 컬러 " + num(p.color);
+    if (MODELS[modelId].combined){
+      val.textContent = num(p.price) + "원 / 월 · 포함 " + num(p.total) + "매 (흑백·컬러 합산)";
+    } else {
+      val.textContent = num(p.price) + "원 / 월 · 흑백 " + num(p.mono) + " · 컬러 " + num(p.color);
+    }
     val.classList.remove("idle");
   }
 
@@ -434,16 +438,25 @@
       b.className = "plan";
       b.setAttribute("aria-pressed","false");
       b.dataset.id = p.id;
+      var tag, quota;
+      if (m.combined){
+        tag = "월 " + num(p.total) + "매";
+        quota =
+          '<div class="q"><span class="dot k"></span>포함 <b>' + num(p.total) + '</b>매</div>' +
+          '<div class="q">흑백·컬러 합산</div>';
+      } else {
+        tag = "월 " + num(p.mono + p.color) + "매";
+        quota =
+          '<div class="q"><span class="dot k"></span>흑백 <b>' + num(p.mono) + '</b>매</div>' +
+          '<div class="q"><span class="dot"></span>컬러 <b>' + num(p.color) + '</b>매</div>';
+      }
       b.innerHTML =
         '<span class="tick" aria-hidden="true">✓</span>' +
         '<div class="row1">' +
           '<div class="price">' + num(p.price) + '원<em>/월</em></div>' +
-          '<div class="tag">월 ' + num(p.mono + p.color) + '매</div>' +
+          '<div class="tag">' + tag + '</div>' +
         '</div>' +
-        '<div class="quota">' +
-          '<div class="q"><span class="dot k"></span>흑백 <b>' + num(p.mono) + '</b>매</div>' +
-          '<div class="q"><span class="dot"></span>컬러 <b>' + num(p.color) + '</b>매</div>' +
-        '</div>';
+        '<div class="quota">' + quota + '</div>';
       b.addEventListener("click", function(){ selectPlan(modelId, p.id); });
       box.appendChild(b);
     });
