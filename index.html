@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>라인오피스 · 신도리코 D470 렌탈 요금</title>
-<meta name="description" content="신도리코 D470 복합기 렌탈 월 요금과 기본 포함 매수 안내. 전국 설치. 라인오피스 010-6747-5441.">
+<title>라인오피스 · 복합기 렌탈 요금</title>
+<meta name="description" content="신도리코 D470(A3 컬러 레이저)과 캐논 GX7192(A4 잉크젯) 복합기 렌탈 월 요금, 기본 포함 매수, 보증금 안내. 전국 설치. 라인오피스 010-6747-5441.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="라인오피스 · 신도리코 D470 렌탈 요금">
-<meta property="og:description" content="월 8만 원부터. 흑백·컬러 기본 포함 매수, 보증금 20만 원. 전국 설치.">
+<meta property="og:title" content="라인오피스 · 복합기 렌탈 요금">
+<meta property="og:description" content="신도리코 D470 월 8만 원부터, 캐논 GX7192 월 3만 원부터. 보증금·약정·초과 요금까지 한눈에. 전국 설치.">
 <meta name="theme-color" content="#f4f2ec" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#14181c" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -63,7 +63,23 @@
     font-family:Jua,"Pretendard Variable",Pretendard,sans-serif;
     font-size:32px;line-height:1.22;margin:6px 0 8px;letter-spacing:-.01em;font-weight:400;
   }
-  .lead{margin:0 0 24px;color:var(--ink-soft);font-size:14.5px;max-width:44ch}
+  .lead{margin:0 0 20px;color:var(--ink-soft);font-size:14.5px;max-width:44ch}
+
+  .models{
+    display:flex;gap:5px;padding:4px;margin:0 0 18px;
+    background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);
+  }
+  .models button{
+    flex:1 1 0;min-width:0;
+    border:0;background:transparent;font:inherit;cursor:pointer;
+    padding:10px 6px;border-radius:11px;color:var(--ink-soft);
+    transition:background .16s,color .16s;
+  }
+  .models button b{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .models button span{display:block;font-size:11px;font-weight:500;margin-top:1px;opacity:.85}
+  .models button[aria-pressed="true"]{background:var(--teal);color:#fff}
+  @media (prefers-color-scheme: dark){ .models button[aria-pressed="true"]{color:#0d1416} }
+  .models button:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 
   .hero{
     margin:0 0 20px;padding:8px 8px 0;
@@ -126,13 +142,14 @@
   .plan[aria-pressed="true"] .tick{opacity:1}
   @media (prefers-color-scheme: dark){ .tick{color:#0d1416} }
 
-  .deposit{
-    display:flex;align-items:baseline;justify-content:space-between;gap:10px;
-    margin:12px 0 0;padding:13px 16px;
+  .conds{display:grid;gap:8px;margin:12px 0 0}
+  .cond{
+    display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+    padding:12px 15px;
     background:var(--teal-wash);border:1px solid var(--line);border-radius:12px;
     font-size:13.5px;color:var(--ink-soft);
   }
-  .deposit b{color:var(--ink);font-weight:600;font-family:Jua,"Pretendard Variable",Pretendard,sans-serif;font-size:18px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .cond b{color:var(--ink);font-weight:600;font-family:Jua,"Pretendard Variable",Pretendard,sans-serif;font-size:17px;letter-spacing:-.01em;font-variant-numeric:tabular-nums;text-align:right}
 
   h2{
     font-size:13px;font-weight:700;letter-spacing:.04em;color:var(--teal-deep);
@@ -217,6 +234,7 @@
 
   @media (min-width:560px){
     .plans{grid-template-columns:1fr 1fr}
+    .pickers{grid-template-columns:1fr 1fr}
     .wrap{padding-top:36px}
     .lead{max-width:none}
   }
@@ -233,21 +251,22 @@
     <a class="tel" href="tel:01067475441">010-6747-5441</a>
   </div>
 
-  <p class="eyebrow">신도리코 복합기 렌탈</p>
-  <h1>D470 렌탈 요금</h1>
-  <p class="lead">월 요금을 고르면 흑백·컬러 기본 포함 매수가 정해집니다. 설치와 관리, 고장 대응은 저희가 맡습니다.</p>
+  <p class="eyebrow">복합기 렌탈</p>
+  <h1>렌탈 요금</h1>
+  <p class="lead">모델을 고르면 월 요금과 기본 포함 매수가 정해집니다. 설치와 관리, 고장 대응은 저희가 맡습니다.</p>
+
+  <div class="models" id="models" role="group" aria-label="모델 선택">
+    <button type="button" data-model="d470" aria-pressed="true"><b>신도리코 D470</b><span>A3 컬러 레이저</span></button>
+    <button type="button" data-model="gx7192" aria-pressed="false"><b>캐논 GX7192</b><span>A4 잉크젯</span></button>
+  </div>
 
   <figure class="hero">
-    <img src="d470.png" alt="신도리코 D470 A3 컬러 복합기" width="1000" height="1174">
-    <figcaption>신도리코 D470 · 4단 급지대 등은 옵션 구성에 따라 달라집니다</figcaption>
+    <img id="heroImg" src="d470.png" alt="신도리코 D470 A3 컬러 복합기" width="1000" height="1174">
+    <figcaption id="heroCap">신도리코 D470 · 4단 급지대 등은 옵션 구성에 따라 달라집니다</figcaption>
   </figure>
 
-  <div class="plans" id="plans" role="group" aria-label="D470 렌탈 요금제"></div>
-
-  <div class="deposit">
-    <span>보증금</span>
-    <b>200,000원</b>
-  </div>
+  <div class="plans" id="plans" role="group" aria-label="렌탈 요금제"></div>
+  <div class="conds" id="conds"></div>
 
   <h2>기본 포함</h2>
   <div class="note">
@@ -280,10 +299,10 @@
 
   <div class="contact">
     <h2>견적 · 상담</h2>
-    <p>요금제와 설치 환경을 알려 주시면 바로 안내드립니다.</p>
+    <p>모델과 설치 환경을 알려 주시면 바로 안내드립니다.</p>
     <div class="links">
       <a class="primary" href="tel:01067475441">전화 상담</a>
-      <a href="sms:01067475441?body=%EB%9D%BC%EC%9D%B8%EC%98%A4%ED%94%BC%EC%8A%A4%20D470%20%EB%A0%8C%ED%83%88%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">문자 문의</a>
+      <a href="sms:01067475441?body=%EB%9D%BC%EC%9D%B8%EC%98%A4%ED%94%BC%EC%8A%A4%20%EB%B3%B5%ED%95%A9%EA%B8%B0%20%EB%A0%8C%ED%83%88%20%EB%AC%B8%EC%9D%98%EB%93%9C%EB%A6%BD%EB%8B%88%EB%8B%A4.">문자 문의</a>
       <a href="https://blog.naver.com/office061" target="_blank" rel="noopener">설치 후기 보기</a>
     </div>
   </div>
@@ -306,65 +325,158 @@
 
 <script>
 (function(){
-  var PLANS = [
-    {id:"p8",  price:80000,  mono:1000, color:100},
-    {id:"p9",  price:90000,  mono:2000, color:200},
-    {id:"p10", price:100000, mono:3000, color:500},
-    {id:"p12", price:120000, mono:4000, color:1000}
-  ];
-  var KEY = "d470-plan";
+  var MODELS = {
+    d470: {
+      name: "신도리코 D470",
+      img: "d470.png",
+      alt: "신도리코 D470 A3 컬러 복합기",
+      w: 1000, h: 1174,
+      caption: "신도리코 D470 · 4단 급지대 등은 옵션 구성에 따라 달라집니다",
+      conds: [
+        {label: "보증금", value: "200,000원"}
+      ],
+      plans: [
+        {id:"d8",  price:80000,  mono:1000, color:100},
+        {id:"d9",  price:90000,  mono:2000, color:200},
+        {id:"d10", price:100000, mono:3000, color:500},
+        {id:"d12", price:120000, mono:4000, color:1000}
+      ]
+    },
+    gx7192: {
+      name: "캐논 GX7192",
+      img: "gx7192.jpg",
+      alt: "캐논 MAXIFY GX7192 A4 잉크젯 복합기",
+      w: 900, h: 900,
+      caption: "캐논 MAXIFY GX7192 · A4 정품무한 잉크젯, 인쇄·복사·스캔·팩스",
+      conds: [
+        {label: "보증금", value: "100,000원"},
+        {label: "약정", value: "3년"},
+        {label: "기본 포함", value: "흑백·컬러 각 1,000매"},
+        {label: "초과 요금", value: "1매당 20원"}
+      ],
+      plans: [
+        {id:"g3", price:30000, mono:1000, color:1000},
+        {id:"g4", price:40000, mono:2000, color:2000},
+        {id:"g5", price:50000, mono:3000, color:3000}
+      ]
+    }
+  };
+  var ORDER = ["d470","gx7192"];
+  var PLAN_KEY = "lineoffice-plan:";
+  var MODEL_KEY = "lineoffice-model";
+
   var box = document.getElementById("plans");
+  var conds = document.getElementById("conds");
+  var tabs = document.getElementById("models");
+  var heroImg = document.getElementById("heroImg");
+  var heroCap = document.getElementById("heroCap");
   var lbl = document.getElementById("lbl");
   var val = document.getElementById("val");
 
+  var current = "d470";
+
   function num(n){ return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
-  function find(id){ for (var i=0;i<PLANS.length;i++){ if (PLANS[i].id===id) return PLANS[i]; } return null; }
 
-  PLANS.forEach(function(p){
-    var b = document.createElement("button");
-    b.type = "button";
-    b.className = "plan";
-    b.setAttribute("aria-pressed","false");
-    b.dataset.id = p.id;
-    b.innerHTML =
-      '<span class="tick" aria-hidden="true">✓</span>' +
-      '<div class="row1">' +
-        '<div class="price">' + num(p.price) + '원<em>/월</em></div>' +
-        '<div class="tag">월 ' + num(p.mono + p.color) + '매</div>' +
-      '</div>' +
-      '<div class="quota">' +
-        '<div class="q"><span class="dot k"></span>흑백 <b>' + num(p.mono) + '</b>매</div>' +
-        '<div class="q"><span class="dot"></span>컬러 <b>' + num(p.color) + '</b>매</div>' +
-      '</div>';
-    b.addEventListener("click", function(){ select(p.id); });
-    box.appendChild(b);
-  });
+  function find(modelId, planId){
+    var list = MODELS[modelId].plans;
+    for (var i=0;i<list.length;i++){ if (list[i].id===planId) return list[i]; }
+    return null;
+  }
 
-  function paint(id){
+  function storedPlan(modelId){
+    try { return localStorage.getItem(PLAN_KEY + modelId); } catch(e){ return null; }
+  }
+
+  function paint(modelId, planId){
     var nodes = box.querySelectorAll(".plan");
     for (var i=0;i<nodes.length;i++){
-      nodes[i].setAttribute("aria-pressed", nodes[i].dataset.id === id ? "true" : "false");
+      nodes[i].setAttribute("aria-pressed", nodes[i].dataset.id === planId ? "true" : "false");
     }
-    var p = find(id);
+    var p = planId ? find(modelId, planId) : null;
     if (!p){
       lbl.textContent = "요금제를 선택해 주세요";
       val.textContent = "—";
       val.classList.add("idle");
       return;
     }
-    lbl.textContent = "선택한 요금제";
+    lbl.textContent = MODELS[modelId].name + " · 선택한 요금제";
     val.textContent = num(p.price) + "원 / 월 · 흑백 " + num(p.mono) + " · 컬러 " + num(p.color);
     val.classList.remove("idle");
   }
 
-  function select(id){
-    try { localStorage.setItem(KEY, id); } catch(e){}
-    paint(id);
+  function selectPlan(modelId, planId){
+    try { localStorage.setItem(PLAN_KEY + modelId, planId); } catch(e){}
+    try { localStorage.setItem(MODEL_KEY, modelId); } catch(e){}
+    paint(modelId, planId);
   }
 
-  var saved = null;
-  try { saved = localStorage.getItem(KEY); } catch(e){}
-  paint(saved && find(saved) ? saved : null);
+  function render(modelId){
+    current = modelId;
+    var m = MODELS[modelId];
+
+    var btns = tabs.querySelectorAll("button");
+    for (var i=0;i<btns.length;i++){
+      btns[i].setAttribute("aria-pressed", btns[i].dataset.model === modelId ? "true" : "false");
+    }
+
+    heroImg.setAttribute("src", m.img);
+    heroImg.setAttribute("alt", m.alt);
+    heroImg.setAttribute("width", m.w);
+    heroImg.setAttribute("height", m.h);
+    heroCap.textContent = m.caption;
+
+    box.innerHTML = "";
+    m.plans.forEach(function(p){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "plan";
+      b.setAttribute("aria-pressed","false");
+      b.dataset.id = p.id;
+      b.innerHTML =
+        '<span class="tick" aria-hidden="true">✓</span>' +
+        '<div class="row1">' +
+          '<div class="price">' + num(p.price) + '원<em>/월</em></div>' +
+          '<div class="tag">월 ' + num(p.mono + p.color) + '매</div>' +
+        '</div>' +
+        '<div class="quota">' +
+          '<div class="q"><span class="dot k"></span>흑백 <b>' + num(p.mono) + '</b>매</div>' +
+          '<div class="q"><span class="dot"></span>컬러 <b>' + num(p.color) + '</b>매</div>' +
+        '</div>';
+      b.addEventListener("click", function(){ selectPlan(modelId, p.id); });
+      box.appendChild(b);
+    });
+
+    conds.innerHTML = "";
+    m.conds.forEach(function(c){
+      var row = document.createElement("div");
+      row.className = "cond";
+      var s = document.createElement("span");
+      s.textContent = c.label;
+      var b = document.createElement("b");
+      b.textContent = c.value;
+      row.appendChild(s);
+      row.appendChild(b);
+      conds.appendChild(row);
+    });
+
+    var saved = storedPlan(modelId);
+    try { localStorage.setItem(MODEL_KEY, modelId); } catch(e){}
+    paint(modelId, saved && find(modelId, saved) ? saved : null);
+  }
+
+  tabs.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("button[data-model]") : null;
+    if (!btn) return;
+    var id = btn.dataset.model;
+    if (id && MODELS[id] && id !== current) render(id);
+  });
+
+  var initial = "d470";
+  try {
+    var savedModel = localStorage.getItem(MODEL_KEY);
+    if (savedModel && MODELS[savedModel]) initial = savedModel;
+  } catch(e){}
+  render(initial);
 })();
 
 (function(){
